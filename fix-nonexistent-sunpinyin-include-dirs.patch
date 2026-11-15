@@ -1,0 +1,40 @@
+From: fcitx5-sunpinyin AUR package
+Subject: [PATCH] Ignore non-existent sunpinyin include directories
+
+Arch Linux's sunpinyin-2.0.pc advertises source-only include directories that
+the sunpinyin package does not install, for example:
+
+  /usr/include/sunpinyin-2.0/slm/getwordfreq
+
+CMake validates every include directory of the imported pkg-config target and
+fails at configure time. Filter out paths that do not exist until this is fixed
+in sunpinyin's pkg-config generation or in Arch's sunpinyin package.
+---
+ CMakeLists.txt | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0ab5b64..91b442b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -16,6 +16,20 @@ option(ENABLE_COVERAGE "Build the project with gcov support (Need ENABLE_TEST=On
+ if (NOT DEFINED SUNPINYIN_TARGET)
+     pkg_check_modules(Sunpinyin IMPORTED_TARGET "sunpinyin-2.0>=2.0.4" REQUIRED)
+     set(SUNPINYIN_TARGET PkgConfig::Sunpinyin)
++
++    get_target_property(_sunpinyin_include_dirs ${SUNPINYIN_TARGET}
++                        INTERFACE_INCLUDE_DIRECTORIES)
++    if (_sunpinyin_include_dirs)
++        set(_sunpinyin_existing_include_dirs "")
++        foreach (_dir IN LISTS _sunpinyin_include_dirs)
++            if (IS_DIRECTORY "${_dir}")
++                list(APPEND _sunpinyin_existing_include_dirs "${_dir}")
++            endif()
++        endforeach()
++        set_target_properties(${SUNPINYIN_TARGET} PROPERTIES
++                              INTERFACE_INCLUDE_DIRECTORIES
++                              "${_sunpinyin_existing_include_dirs}")
++    endif()
+ endif()
+ 
+ include("${FCITX_INSTALL_CMAKECONFIG_DIR}/Fcitx5Utils/Fcitx5CompilerSettings.cmake")

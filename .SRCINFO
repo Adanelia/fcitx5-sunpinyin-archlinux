@@ -1,0 +1,22 @@
+pkgbase = fcitx5-sunpinyin
+	pkgdesc = Sunpinyin input method engine for Fcitx 5
+	pkgver = 5.1.13
+	pkgrel = 1
+	url = https://github.com/Adanelia/fcitx5-sunpinyin
+	arch = x86_64
+	license = GPL-2.0-or-later
+	makedepends = cmake
+	makedepends = ninja
+	makedepends = gettext
+	makedepends = pkgconf
+	makedepends = fcitx5-chinese-addons
+	depends = fcitx5
+	depends = sunpinyin
+	depends = sunpinyin-data
+	optdepends = fcitx5-chinese-addons: Fcitx 5 punctuation integration
+	source = fcitx5-sunpinyin-5.1.13.tar.gz::https://github.com/Adanelia/fcitx5-sunpinyin/archive/refs/tags/5.1.13.tar.gz
+	source = fix-nonexistent-sunpinyin-include-dirs.patch
+	sha512sums = SKIP
+	sha512sums = 679f20d673da86c0d493bb63a1488e8115e2f1f8fb46383ebb0d6a96dcad80efba6aa2e942c452e2e01a62ebcfe65d3facee273f98fe31ddf717e3c3f65b987d
+
+pkgname = fcitx5-sunpinyin

@@ -1,0 +1,3 @@
+[fcitx5-sunpinyin]
+source = "git"
+git = "https://github.com/Adanelia/fcitx5-sunpinyin.git"
