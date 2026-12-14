@@ -1,7 +1,7 @@
 # Maintainer: Adanelia <89346212+Adanelia@users.noreply.github.com>
 
 pkgname=fcitx5-sunpinyin
-pkgver=5.1.13
+pkgver=5.1.14
 pkgrel=1
 pkgdesc="Sunpinyin input method engine for Fcitx 5"
 arch=('x86_64')
